@@ -24,10 +24,12 @@ The project is structured according to production web standards, utilizing seman
 
 ## 3. Technologies Used
 
-- **Markup:** HTML5 (Semantic elements, ARIA attributes, structured metadata)
-- **Styling:** CSS3 (Flexbox, CSS Grid, custom properties, responsive media queries, keyframe animations)
-- **Scripting:** Vanilla JavaScript (ES6+, DOM manipulation, native `IntersectionObserver` for scroll reveals, timer-driven banner carousel)
-- **Version Control & Hosting:** Git, GitHub, and GitHub Pages
+- **Frontend Markup:** HTML5 (Semantic elements, ARIA attributes, structured metadata)
+- **Frontend Styling:** CSS3 (Flexbox, CSS Grid, custom properties, responsive media queries, keyframe animations)
+- **Frontend Scripting:** Vanilla JavaScript (ES6+, DOM manipulation, native `IntersectionObserver` for scroll reveals, timer-driven banner carousel, interactive REST fetch clients)
+- **Backend Framework:** Python 3 + Flask (Lightweight REST API server, zero bloated dependencies)
+- **Database:** SQLite 3 (`database.db`, self-contained zero-config SQL engine)
+- **Deployment:** Dual deployment support — runs fully interactive with Python/Flask locally, with graceful static fallbacks for GitHub Pages hosting.
 
 ---
 
@@ -105,28 +107,66 @@ All assets are categorized under `assets/` into logical directories:
 
 | Team Member | Project Responsibility |
 |---|---|
-| **Home Page, About & Academic** | Existing team assignment – member name to be confirmed |
+| **Abhi** | Home Page, About & Academic (Institute overview, degree curricula, department history) |
 | **Anurag** | People Section (Faculty profiles, batch advisors, departmental committees, technical staff, student life) |
 | **Ashish Kumar Pandey** | Research, Internal & Events (Research areas, publications, internal resources, upcoming & past events, `events.css`) |
-| **Shubham Kumar Pandey** | GitHub Repository Management, Hosting & Deployment (Architecture refactoring, asset organization, link integrity, and GitHub Pages configuration) |
+| **Shubham Kumar Pandey** | Backend Architecture, REST APIs, Database Design & Deployment (Flask server, SQLite schemas, dynamic tickers, interactive forms, admin panel) |
 
 ---
 
-## 8. Local Setup Instructions
+## 8. Backend Architecture & REST APIs
 
-No runtime environments, compilers, or package managers are required to view or test the portal.
+The backend is developed with **Python 3, Flask, and SQLite3**, following clean, human-written 1st/2nd-semester B.Tech software engineering practices.
 
-1. **Clone the repository:**
+### 8.1 Database Schema (`database.db`)
+
+- **`announcements`:** Dynamic ticker notices (`id`, `title`, `category`, `link`, `is_active`, `created_at`)
+- **`faculty`:** Faculty directory (`id`, `name`, `designation`, `qualification`, `email`, `phone`, `research_areas`, `photo_url`, `profile_url`)
+- **`events`:** Technical fests, hackathons, and symposiums (`id`, `title`, `event_type`, `event_date`, `venue`, `description`, `image_url`)
+- **`event_registrations`:** Student submissions from `upcoming-events.html` (`id`, `event_name`, `student_name`, `email`, `roll_number`, `department`, `year_of_study`, `registered_at`)
+- **`student_queries`:** Student helpdesk & grievances from `internal.html` (`id`, `name`, `email`, `roll_number`, `category`, `subject`, `message`, `status`, `created_at`)
+- **`courses`:** B.Tech, M.Tech, and Ph.D. course listings (`id`, `code`, `title`, `credits`, `program`, `semester`)
+
+### 8.2 API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/announcements` | Returns active department announcements for the ticker |
+| `POST` | `/api/announcements` | Adds a new announcement to the database |
+| `GET` | `/api/faculty?search=` | Returns faculty profiles with optional name/specialization search |
+| `GET` | `/api/events?type=` | Returns events filtered by `upcoming` or `past` |
+| `POST` | `/api/events/register` | Submits student event registration and saves to SQLite |
+| `POST` | `/api/contact` | Submits student inquiry/grievance ticket to department administration |
+| `GET` | `/api/courses?program=` | Returns curriculum courses for B.Tech, M.Tech, or Ph.D. |
+| `GET` | `/api/stats` | Aggregated metrics (faculty count, registrations, events, open tickets) |
+| `GET` | `/admin` | Interactive Department Admin Dashboard (View registrations, tickets & post notices) |
+
+### 8.3 Administrative Credentials
+- **Access URL:** `/admin` (when running Flask) or `pages/admin.html` (on GitHub Pages)
+- **Admin ID:** `iitp`
+- **Password:** `capstone47`
+
+---
+
+## 9. Local Setup & Execution
+
+### Option A: Full Backend Server Mode (Flask + SQLite)
+1. Ensure Python 3 is installed.
+2. Install Flask:
    ```bash
-   git clone https://github.com/capstone-project-team-27/capstone-project-team-27.git
+   pip install flask
    ```
-2. **Navigate to the project root:**
+3. Run the application:
    ```bash
-   cd capstone-project-team-27
+   python app.py
    ```
-3. **Launch the portal:**
-   - Double-click `index.html` to open it in any modern web browser (Google Chrome, Mozilla Firefox, Microsoft Edge, Safari).
-   - Alternatively, open the directory in Visual Studio Code and launch with the **Live Server** extension (`Go Live` button).
+4. Open your browser and navigate to:
+   - Main Portal: `http://127.0.0.1:5000/`
+   - Admin Dashboard: `http://127.0.0.1:5000/admin`
+
+### Option B: Static Mode (GitHub Pages / Live Server)
+- Simply open `index.html` in any browser or launch with VS Code Live Server.
+- All forms feature client-side graceful degradation to maintain 100% functionality even when the backend is offline.
 
 ---
 

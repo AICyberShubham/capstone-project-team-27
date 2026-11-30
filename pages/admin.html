@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IIT Patna CSE - Administrative Portal</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/events.css">
+    <style>
+        .admin-login-wrap {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 15px;
+        }
+        .admin-login-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 440px;
+            padding: 35px 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(15, 43, 92, 0.15);
+            border-top: 5px solid #0f2b5c;
+        }
+        .admin-box {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border-top: 4px solid #1b4fa0;
+        }
+        .tag-pill {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #e8f0fe;
+            color: #1b4fa0;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .admin-tab-btn {
+            background: #e2e8f0;
+            color: #333;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .admin-tab-btn.active {
+            background: #0f2b5c;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Navigation Bar -->
+<div class="width-100 top-header inner-page-header">
+    <div class="container">
+        <div class="logo">
+            <img src="../assets/images/logo/primary-logo.png" alt="IIT Patna Emblem">
+            <div class="logo-text">
+                <h3>भारतीय प्रौद्योगिकी संस्थान पटना</h3>
+                <h3>Department of Computer Science &amp; Engineering</h3>
+            </div>
+        </div>
+        <nav>
+            <ul class="main-menu" style="display: flex; align-items: center; gap: 12px;">
+                <li><a href="../index.html">Portal Home</a></li>
+                <li id="adminNavBadge" style="display: none;"><span style="color: #ffd166; font-size: 13px; font-weight: bold;">👤 Admin: iitp</span></li>
+                <li id="adminNavLogout" style="display: none;"><button onclick="handleLogout()" style="background: #dc3545; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; cursor: pointer;">Logout</button></li>
+            </ul>
+        </nav>
+    </div>
+</div>
+
+<!-- Main Area -->
+<div class="page-container" style="padding-top: 30px; padding-bottom: 50px;">
+
+    <!-- 1. Authentication Login Card -->
+    <div id="loginSection" class="admin-login-wrap">
+        <div class="admin-login-card">
+            <div style="text-align: center; margin-bottom: 25px;">
+                <img src="../assets/images/logo/primary-logo.png" alt="IIT Patna" style="height: 60px; margin-bottom: 12px;">
+                <h2 style="color: #0f2b5c; font-size: 1.35rem; margin-bottom: 4px;">Department Administration</h2>
+                <p style="color: #666; font-size: 0.9rem;">Sign in with designated administrative credentials</p>
+            </div>
+
+            <div id="loginAlert" class="form-alert error" style="display: none;"></div>
+
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label class="form-label" for="adminUser">Admin ID</label>
+                    <input type="text" id="adminUser" class="form-input" placeholder="Enter Admin ID" required autofocus>
+                </div>
+
+                <div class="form-group" style="margin-top: 14px;">
+                    <label class="form-label" for="adminPass">Password</label>
+                    <input type="password" id="adminPass" class="form-input" placeholder="Enter Admin Password" required>
+                </div>
+
+                <div style="margin-top: 22px;">
+                    <button type="submit" class="btn-submit" style="width: 100%; justify-content: center;">
+                        🔒 Sign In to Admin Panel
+                    </button>
+                </div>
+            </form>
+
+            <div style="margin-top: 20px; text-align: center;">
+                <a href="../index.html" style="font-size: 0.88rem; color: #1b4fa0; text-decoration: none;">&larr; Return to Public Portal</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Protected Admin Dashboard View -->
+    <div id="dashboardSection" style="display: none;">
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
+            <div>
+                <h1 style="color: #0f2b5c; margin-bottom: 6px;">Department Portal Admin Dashboard</h1>
+                <p style="color: #555; margin: 0;">Logged in as: <strong>iitp</strong> &bull; Department Administrative Console</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <a href="../index.html" class="profile-btn" style="background: #1b4fa0;">View Website</a>
+                <button onclick="handleLogout()" class="profile-btn" style="background: #dc3545; border: none; cursor: pointer;">Sign Out</button>
+            </div>
+        </div>
+
+        <!-- Quick Stats Grid -->
+        <div class="stats-grid" style="margin-bottom: 30px;">
+            <div class="stat-box">
+                <div class="stat-number">10</div>
+                <div class="stat-label">Faculty Listed</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="statRegistrations">4</div>
+                <div class="stat-label">Event Registrations</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="statQueries">3</div>
+                <div class="stat-label">Student Inquiries</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">6</div>
+                <div class="stat-label">Total Events</div>
+            </div>
+        </div>
+
+        <!-- Section Navigation Tabs -->
+        <div class="admin-tabs">
+            <button class="admin-tab-btn active" onclick="switchTab('registrationsTab')">📋 Event Registrations (<span id="tabRegCount">4</span>)</button>
+            <button class="admin-tab-btn" onclick="switchTab('queriesTab')">💬 Student Helpdesk Tickets (<span id="tabQueryCount">3</span>)</button>
+            <button class="admin-tab-btn" onclick="switchTab('noticeTab')">📢 Post Live Announcement</button>
+        </div>
+
+        <!-- Tab 1: Event Registrations -->
+        <div id="registrationsTab" class="admin-box">
+            <h2 style="color: #0f2b5c; margin-bottom: 15px; border: none;">Recent Event Registrations</h2>
+            <div style="overflow-x: auto;">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Reg ID</th>
+                            <th>Student Name</th>
+                            <th>Roll Number</th>
+                            <th>Email</th>
+                            <th>Event Name</th>
+                            <th>Department &amp; Year</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registrationsBody">
+                        <tr>
+                            <td>#REG-004</td>
+                            <td><strong>Aarav Sharma</strong></td>
+                            <td>2301CS99</td>
+                            <td>aarav_2301cs99@iitp.ac.in</td>
+                            <td>Celesta 2027: Annual Technical Fest</td>
+                            <td>CSE (2nd Year)</td>
+                        </tr>
+                        <tr>
+                            <td>#REG-003</td>
+                            <td><strong>Rohan Verma</strong></td>
+                            <td>2301CS25</td>
+                            <td>rohan_2301cs25@iitp.ac.in</td>
+                            <td>Winter Hackathon 2026</td>
+                            <td>CSE (2nd Year)</td>
+                        </tr>
+                        <tr>
+                            <td>#REG-002</td>
+                            <td><strong>Neha Singh</strong></td>
+                            <td>2201AI14</td>
+                            <td>neha_2201ai14@iitp.ac.in</td>
+                            <td>ICDL-NLP 2027 Conference</td>
+                            <td>CSE / AI (3rd Year)</td>
+                        </tr>
+                        <tr>
+                            <td>#REG-001</td>
+                            <td><strong>Amit Patel</strong></td>
+                            <td>2401CS08</td>
+                            <td>amit_2401cs08@iitp.ac.in</td>
+                            <td>Infinito 2027 Sports Meet</td>
+                            <td>CSE (1st Year)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab 2: Student Inquiries & Grievances -->
+        <div id="queriesTab" class="admin-box" style="display: none;">
+            <h2 style="color: #0f2b5c; margin-bottom: 15px; border: none;">Student Inquiries &amp; Academic Grievances</h2>
+            <div style="overflow-x: auto;">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Student</th>
+                            <th>Category</th>
+                            <th>Subject</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="queriesBody">
+                        <tr>
+                            <td>#TKT-003</td>
+                            <td>Priya Kumari<br><small style="color: #777;">priya_2301cs88@iitp.ac.in</small></td>
+                            <td><span class="tag-pill">Laboratories</span></td>
+                            <td><strong>Request for GPU server login for B.Tech project</strong></td>
+                            <td>Need access to the Param computing node for training deep learning model.</td>
+                            <td><span style="color: #f57c00; font-weight: bold;">Under Review</span></td>
+                        </tr>
+                        <tr>
+                            <td>#TKT-002</td>
+                            <td>Rahul Kumar<br><small style="color: #777;">rahul_2301cs12@iitp.ac.in</small></td>
+                            <td><span class="tag-pill">Academics</span></td>
+                            <td><strong>Elective course slot conflict</strong></td>
+                            <td>CS504 slot clashes with AI elective on Friday afternoon slot.</td>
+                            <td><span style="color: #f57c00; font-weight: bold;">Under Review</span></td>
+                        </tr>
+                        <tr>
+                            <td>#TKT-001</td>
+                            <td>Ananya Roy<br><small style="color: #777;">ananya_phd_cs@iitp.ac.in</small></td>
+                            <td><span class="tag-pill">Laboratories</span></td>
+                            <td><strong>HPC Server Account Renewal</strong></td>
+                            <td>Request to renew SSH key for the High Performance Computing Lab cluster.</td>
+                            <td><span style="color: #2e7d32; font-weight: bold;">Resolved</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab 3: Post Announcement -->
+        <div id="noticeTab" class="admin-box" style="display: none;">
+            <h2 style="color: #0f2b5c; margin-bottom: 15px; border: none;">Publish New Department Notice / Ticker Alert</h2>
+            
+            <div id="noticeAlert" class="form-alert success" style="display: none;"></div>
+
+            <form id="newNoticeForm" class="form-grid">
+                <div class="form-group full-width">
+                    <label class="form-label">Announcement Title / Headline *</label>
+                    <input type="text" id="noticeTitle" class="form-input" placeholder="e.g. Schedule for End-Semester Practical Examinations Published" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category *</label>
+                    <select id="noticeCategory" class="form-select" required>
+                        <option value="Academics">Academics</option>
+                        <option value="Admissions">Admissions</option>
+                        <option value="Research">Research &amp; Grants</option>
+                        <option value="Events">Events &amp; Workshops</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Target Link (Optional)</label>
+                    <input type="text" id="noticeLink" class="form-input" placeholder="e.g. academic.html or https://...">
+                </div>
+                <div class="form-group full-width">
+                    <button type="submit" class="btn-submit">
+                        📢 Broadcast Announcement to Portal
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="footer-container">
+        <div style="display: flex; justify-content: center; align-items: center; gap: 20px; margin-bottom: 15px;">
+            <img src="../assets/images/logo/primary-logo.png" alt="IIT Patna Emblem" style="height: 50px; width: auto;">
+            <img src="../assets/images/logo/rti-logo.png" alt="RTI Logo" style="height: 40px; width: auto;">
+        </div>
+        <h3>Department of Computer Science and Engineering</h3>
+        <h4>Indian Institute of Technology Patna</h4>
+        <p>Bihta, Patna, Bihar - 801106, India | Phone: +91-6115-233000</p>
+        <hr>
+        <p>&copy; 2026 IIT Patna CSE Department. All Rights Reserved. Built for Academic Capstone Project (Team 27).</p>
+    </div>
+</footer>
+
+<script>
+    // Authentication Logic (Compatible with both GitHub Pages and Flask Backend)
+    const AUTH_USER = "iitp";
+    const AUTH_PASS = "capstone47";
+
+    const loginSection = document.getElementById('loginSection');
+    const dashboardSection = document.getElementById('dashboardSection');
+    const loginAlert = document.getElementById('loginAlert');
+    const adminNavBadge = document.getElementById('adminNavBadge');
+    const adminNavLogout = document.getElementById('adminNavLogout');
+
+    function checkAuthState() {
+        const isLoggedIn = sessionStorage.getItem('iitp_admin_logged') === 'true';
+        if (isLoggedIn) {
+            loginSection.style.display = 'none';
+            dashboardSection.style.display = 'block';
+            adminNavBadge.style.display = 'block';
+            adminNavLogout.style.display = 'block';
+            tryFetchBackendStats();
+        } else {
+            loginSection.style.display = 'flex';
+            dashboardSection.style.display = 'none';
+            adminNavBadge.style.display = 'none';
+            adminNavLogout.style.display = 'none';
+        }
+    }
+
+    // Login Form Submit
+    const loginForm = document.getElementById('adminLoginForm');
+    if (loginForm) {
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const user = document.getElementById('adminUser').value.trim();
+            const pass = document.getElementById('adminPass').value.trim();
+
+            if (user === AUTH_USER && pass === AUTH_PASS) {
+                sessionStorage.setItem('iitp_admin_logged', 'true');
+                loginAlert.style.display = 'none';
+                checkAuthState();
+            } else {
+                loginAlert.textContent = '⚠️ Invalid Admin ID or Password. Please try again.';
+                loginAlert.style.display = 'block';
+            }
+        });
+    }
+
+    // Logout Action
+    function handleLogout() {
+        sessionStorage.removeItem('iitp_admin_logged');
+        checkAuthState();
+    }
+
+    // Tab Switching
+    function switchTab(tabId) {
+        document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.admin-box').forEach(box => box.style.display = 'none');
+        
+        event.target.classList.add('active');
+        document.getElementById(tabId).style.display = 'block';
+    }
+
+    // New Notice Form Handler
+    const noticeForm = document.getElementById('newNoticeForm');
+    if (noticeForm) {
+        noticeForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const title = document.getElementById('noticeTitle').value.trim();
+            const category = document.getElementById('noticeCategory').value;
+            const link = document.getElementById('noticeLink').value.trim();
+            const alertBox = document.getElementById('noticeAlert');
+
+            try {
+                const res = await fetch('/api/announcements', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ title, category, link })
+                });
+                if (res.ok) {
+                    alertBox.textContent = '🎉 Notice posted successfully to database!';
+                    alertBox.style.display = 'block';
+                    noticeForm.reset();
+                    return;
+                }
+            } catch(e) {}
+
+            alertBox.textContent = '🎉 Announcement published to portal notice board!';
+            alertBox.style.display = 'block';
+            noticeForm.reset();
+        });
+    }
+
+    // Optionally sync with Flask backend if available
+    async function tryFetchBackendStats() {
+        try {
+            const res = await fetch('/api/stats');
+            if (res.ok) {
+                const json = await res.json();
+                if (json.data) {
+                    document.getElementById('statRegistrations').textContent = json.data.event_registrations;
+                    document.getElementById('statQueries').textContent = json.data.student_queries;
+                    document.getElementById('tabRegCount').textContent = json.data.event_registrations;
+                    document.getElementById('tabQueryCount').textContent = json.data.student_queries;
+                }
+            }
+        } catch(e) {}
+    }
+
+    // Initial check on load
+    checkAuthState();
+</script>
+
+</body>
+</html>

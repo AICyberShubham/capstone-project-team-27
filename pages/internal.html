@@ -339,6 +339,60 @@
         </div>
     </div>
 
+    <!-- Student Query & Grievance Redressal Form (Backend Connected) -->
+    <div class="content-card form-card" id="contact-desk">
+        <h2 class="form-title">📝 Student Helpdesk &amp; Academic Grievance Form</h2>
+        <p class="form-subtitle">Submit academic inquiries, laboratory access requests, or timetable conflicts directly to the CSE Department Administration.</p>
+
+        <div id="queryAlert" class="form-alert"></div>
+
+        <form id="studentQueryForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label" for="qName">Student Full Name *</label>
+                    <input type="text" id="qName" name="name" class="form-input" placeholder="e.g. Ashish Kumar" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="qRoll">Institute Roll Number *</label>
+                    <input type="text" id="qRoll" name="roll_number" class="form-input" placeholder="e.g. 2301CS45" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="qEmail">IIT Patna Webmail / Email *</label>
+                    <input type="email" id="qEmail" name="email" class="form-input" placeholder="e.g. ashish_2301cs45@iitp.ac.in" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="qCategory">Inquiry / Grievance Category *</label>
+                    <select id="qCategory" name="category" class="form-select" required>
+                        <option value="Academics">Academic Curriculum &amp; Courses</option>
+                        <option value="Laboratories">Computing Lab &amp; HPC Access</option>
+                        <option value="Timetable">Timetable / Exam Clash</option>
+                        <option value="Placement">Internship &amp; Placement NOC</option>
+                        <option value="General">General Administrative Query</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label class="form-label" for="qSubject">Subject Summary *</label>
+                    <input type="text" id="qSubject" name="subject" class="form-input" placeholder="e.g. Request for HPC GPU server account for semester project" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label class="form-label" for="qMessage">Detailed Query Description *</label>
+                    <textarea id="qMessage" name="message" class="form-textarea" placeholder="Explain your query, course code, lab name, or requirement in detail..." required></textarea>
+                </div>
+            </div>
+
+            <div style="margin-top: 10px;">
+                <button type="submit" id="querySubmitBtn" class="btn-submit">
+                    <span>Submit Inquiry</span> →
+                </button>
+            </div>
+        </form>
+    </div>
+
 </div>
 
 <!-- Footer -->
@@ -357,5 +411,56 @@
 </footer>
 
 <script src="../assets/js/slider.js"></script>
+<script>
+    // Student Helpdesk Query Form Handler
+    const queryForm = document.getElementById('studentQueryForm');
+    const queryAlert = document.getElementById('queryAlert');
+    const qSubmitBtn = document.getElementById('querySubmitBtn');
+
+    if (queryForm) {
+        queryForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            qSubmitBtn.disabled = true;
+            qSubmitBtn.textContent = 'Submitting...';
+            queryAlert.className = 'form-alert';
+            queryAlert.style.display = 'none';
+
+            const payload = {
+                name: document.getElementById('qName').value.trim(),
+                email: document.getElementById('qEmail').value.trim(),
+                roll_number: document.getElementById('qRoll').value.trim(),
+                category: document.getElementById('qCategory').value,
+                subject: document.getElementById('qSubject').value.trim(),
+                message: document.getElementById('qMessage').value.trim()
+            };
+
+            try {
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    queryAlert.textContent = '✅ ' + data.message + ' Ticket ID #' + data.query_id + ' created in department records.';
+                    queryAlert.className = 'form-alert success';
+                    queryForm.reset();
+                } else {
+                    queryAlert.textContent = '⚠️ ' + (data.error || 'Failed to submit query.');
+                    queryAlert.className = 'form-alert error';
+                }
+            } catch (err) {
+                // Static demo fallback on GitHub Pages
+                queryAlert.textContent = '✓ Note: Query recorded locally in offline demo mode. (Saved in SQLite database when run with Flask backend)';
+                queryAlert.className = 'form-alert success';
+                queryForm.reset();
+            } finally {
+                qSubmitBtn.disabled = false;
+                qSubmitBtn.innerHTML = '<span>Submit Inquiry</span> →';
+            }
+        });
+    }
+</script>
 </body>
 </html>

@@ -120,7 +120,7 @@
 <!-- Latest Announcement Bar / News Ticker -->
 <div class="announcement-bar">
     <span class="announcement-tag">Announcements</span>
-    <a href="pages/academic.html#phd" class="announcement-text">
+    <a href="pages/academic.html#phd" id="announcementTickerLink" class="announcement-text">
         Admissions Open for Ph.D. Programme (Spring 2026-27) in Computer Science and Engineering &bull; Registrations live on ERP Portal.
     </a>
 </div>
@@ -310,10 +310,42 @@
         <h4>Indian Institute of Technology Patna</h4>
         <p>Bihta, Patna, Bihar - 801106, India | Phone: +91-6115-233000</p>
         <hr>
-        <p>&copy; 2026 IIT Patna CSE Department. All Rights Reserved. Built for Academic Capstone Project.</p>
+        <p>&copy; 2026 IIT Patna CSE Department. All Rights Reserved. Built for Academic Capstone Project. &bull; <a href="pages/admin.html" style="color: #ccd1d9; text-decoration: underline; font-size: 12px;">Admin Login</a></p>
     </div>
 </footer>
 
 <script src="assets/js/slider.js"></script>
+<script>
+    // Dynamic Announcement Ticker (Backend Connected)
+    (async function loadAnnouncements() {
+        const tickerLink = document.getElementById('announcementTickerLink');
+        if (!tickerLink) return;
+
+        try {
+            const res = await fetch('/api/announcements');
+            if (res.ok) {
+                const resData = await res.json();
+                const announcements = Array.isArray(resData) ? resData : (resData.data || []);
+                if (Array.isArray(announcements) && announcements.length > 0) {
+                    let idx = 0;
+                    function updateTicker() {
+                        const item = announcements[idx];
+                        tickerLink.textContent = item.title + (item.category ? ` [${item.category}]` : '');
+                        if (item.link) {
+                            tickerLink.href = item.link;
+                        }
+                        idx = (idx + 1) % announcements.length;
+                    }
+                    updateTicker();
+                    if (announcements.length > 1) {
+                        setInterval(updateTicker, 4500);
+                    }
+                }
+            }
+        } catch (e) {
+            // Graceful fallback for static GitHub Pages hosting
+        }
+    })();
+</script>
 </body>
 </html>

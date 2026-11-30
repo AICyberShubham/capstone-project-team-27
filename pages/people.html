@@ -127,7 +127,14 @@
         <h2>Our Faculty Members</h2>
         <p>Our distinguished faculty holds doctoral degrees from premier universities across the globe, actively leading sponsored research projects, mentoring students, and publishing in top-tier IEEE/ACM venues:</p>
         
-        <div class="faculty-grid">
+        <!-- Live Search & Filter Bar -->
+        <div class="search-filter-box">
+            <span style="font-size: 1.2rem;">🔍</span>
+            <input type="text" id="facultySearchInput" placeholder="Search faculty by name, designation, research interest (e.g., AI, Cloud, Security, NLP)...">
+            <span id="facultyMatchCount" style="font-size: 0.85rem; color: #666; font-weight: 600;">10 Faculty Members</span>
+        </div>
+
+        <div class="faculty-grid" id="facultyGridContainer">
             
             <!-- 1. Prof. Jimson Mathew -->
             <div class="faculty-card">
@@ -458,5 +465,32 @@
 </footer>
 
 <script src="../assets/js/slider.js"></script>
+<script>
+    // Live Faculty Search Filter
+    const searchInput = document.getElementById('facultySearchInput');
+    const matchCount = document.getElementById('facultyMatchCount');
+    const facultyCards = document.querySelectorAll('#facultyGridContainer .faculty-card');
+
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            facultyCards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (!query || text.includes(query)) {
+                    card.style.display = '';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (matchCount) {
+                matchCount.textContent = `Showing ${visibleCount} of ${facultyCards.length} Faculty`;
+            }
+        });
+    }
+</script>
 </body>
 </html>
