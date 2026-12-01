@@ -108,7 +108,7 @@ All assets are categorized under `assets/` into logical directories:
 | Team Member | Project Responsibility |
 |---|---|
 | **Abhi** | Home Page, About & Academic (Institute overview, degree curricula, department history) |
-| **Anurag** | People Section (Faculty profiles, batch advisors, departmental committees, technical staff, student life) |
+| **Anuj Kumar Patel** | People Section (Faculty profiles, batch advisors, departmental committees, technical staff, student life) |
 | **Ashish Kumar Pandey** | Research, Internal & Events (Research areas, publications, internal resources, upcoming & past events, `events.css`) |
 | **Shubham Kumar Pandey** | Backend Architecture, REST APIs, Database Design & Deployment (Flask server, SQLite schemas, dynamic tickers, interactive forms, admin panel) |
 
